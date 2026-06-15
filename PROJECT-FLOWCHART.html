@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevOps Final Lab — Project Flowchart</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 2rem;
+      line-height: 1.5;
+    }
+    h1 {
+      text-align: center;
+      color: #38bdf8;
+      margin-bottom: 0.5rem;
+      font-size: 2rem;
+    }
+    .subtitle {
+      text-align: center;
+      color: #94a3b8;
+      margin-bottom: 2.5rem;
+    }
+    section {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    h2 {
+      color: #7dd3fc;
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 0.5rem;
+    }
+    .mermaid {
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+      padding: 1rem 0;
+    }
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.875rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>DevOps Final Lab</h1>
+  <p class="subtitle">Project flow: Docker → CI/CD → Terraform → ECR Deployment</p>
+
+  <section>
+    <h2>Overall Project Flow (Q1 → Q4)</h2>
+    <div class="mermaid">
+flowchart TB
+    subgraph DEV["Development"]
+        A[index.html] --> B[Dockerfile]
+        B --> C[docker build]
+    end
+
+    subgraph Q1["Q1: Containerize"]
+        C --> D[docker run :8080]
+        D --> E[Browser Verify]
+    end
+
+    subgraph Q2["Q2: CI/CD"]
+        F[Git Push] --> G[Pipeline Trigger]
+        G --> H[Checkout → Build → Success]
+    end
+
+    subgraph Q3["Q3: Terraform"]
+        I[init → plan → apply] --> J[Resource Group]
+        I --> K[VPC]
+        I --> L[S3 Bucket]
+    end
+
+    subgraph Q4["Q4: ECR Deploy"]
+        M[ECR Login] --> N[docker push]
+        N --> O[docker pull]
+        O --> P[docker run :8081]
+        P --> Q[Browser Verify]
+    end
+
+    A --> F
+    C --> M
+    H --> I
+
+    style Q1 fill:#0ea5e9,color:#fff
+    style Q2 fill:#8b5cf6,color:#fff
+    style Q3 fill:#f59e0b,color:#000
+    style Q4 fill:#22c55e,color:#000
+    </div>
+  </section>
+
+  <section>
+    <h2>Q1 — Docker Flow</h2>
+    <div class="mermaid">
+flowchart LR
+    A[HTML Page] --> B[Dockerfile] --> C[docker build] --> D[docker run] --> E[localhost:8080]
+    </div>
+  </section>
+
+  <section>
+    <h2>Q2 — CI/CD Pipeline Flow</h2>
+    <div class="mermaid">
+flowchart TB
+    A[Code Push] --> B{main branch?}
+    B -->|Yes| C[Checkout]
+    C --> D[Docker Build]
+    D --> E[Success Message]
+    B -->|No| F[Skip]
+    </div>
+  </section>
+
+  <section>
+    <h2>Q3 — Terraform Flow</h2>
+    <div class="mermaid">
+flowchart TB
+    A[main.tf] --> B[terraform init]
+    B --> C[terraform plan]
+    C --> D[terraform apply]
+    D --> E[Resource Group]
+    D --> F[VPC]
+    D --> G[S3 Bucket]
+    E & F & G --> H[Verify in AWS]
+    </div>
+  </section>
+
+  <section>
+    <h2>Q4 — ECR Deployment Flow</h2>
+    <div class="mermaid">
+flowchart TB
+    A[Build Image] --> B[ECR Login]
+    B --> C[Tag Image]
+    C --> D[docker push]
+    D --> E[(AWS ECR)]
+    E --> F[docker pull]
+    F --> G[docker run]
+    G --> H[localhost:8081]
+    D --> I[Screenshot: Pushed Image]
+    H --> J[Screenshot: Deployed App]
+    </div>
+  </section>
+
+  <section>
+    <h2>Simplified End-to-End Flow</h2>
+    <div class="mermaid">
+flowchart LR
+    A[Code] --> B[Docker] --> C[CI/CD] --> D[Terraform] --> E[ECR] --> F[Live App]
+    style F fill:#22c55e,color:#000
+    </div>
+  </section>
+
+  <footer>DevOps Final Lab — Open this file in a browser to view or screenshot the flowcharts.</footer>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "dark",
+      flowchart: { curve: "basis", padding: 16 }
+    });
+  </script>
+</body>
+</html>

@@ -1,4 +1,2 @@
-.terraform/
-*.tfstate
-*.tfstate.*
-.terraform.lock.hcl
+# Local Terraform variables (account-specific)
+terraform.tfvars

@@ -4,6 +4,12 @@ variable "aws_region" {
   default     = "us-east-1"
 }
 
+variable "aws_profile" {
+  description = "AWS CLI profile name for the target account"
+  type        = string
+  default     = "Malaha Khan"
+}
+
 variable "project_name" {
   description = "Project name used for resource naming and tags"
   type        = string
@@ -19,5 +25,5 @@ variable "vpc_cidr" {
 variable "storage_bucket_name" {
   description = "Globally unique S3 bucket name"
   type        = string
-  default     = "devops-final-lab-storage-2026"
+  default     = "myunique-devops-lab-2026"
 }

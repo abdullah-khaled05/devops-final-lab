@@ -6,23 +6,27 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$AwsAccountId,
 
+    [string]$AwsProfile = "Malaha Khan",
+
     [string]$RepositoryName = "devops-lab-image",
     [string]$ImageTag = "latest",
     [int]$HostPort = 8080
 )
 
 $ErrorActionPreference = "Stop"
+$AwsCli = @("aws")
+if ($AwsProfile) { $AwsCli += @("--profile", $AwsProfile) }
 $EcrUri = "$AwsAccountId.dkr.ecr.$AwsRegion.amazonaws.com"
 $FullImage = "$EcrUri/${RepositoryName}:$ImageTag"
 
 Write-Host "=== Step 1: Create ECR repository (if missing) ==="
-$repoCheck = aws ecr describe-repositories --repository-names $RepositoryName --region $AwsRegion 2>&1
+$repoCheck = & $AwsCli[0] @($AwsCli[1..($AwsCli.Length-1)]) ecr describe-repositories --repository-names $RepositoryName --region $AwsRegion 2>&1
 if ($LASTEXITCODE -ne 0) {
-    aws ecr create-repository --repository-name $RepositoryName --region $AwsRegion | Out-Null
+    & $AwsCli[0] @($AwsCli[1..($AwsCli.Length-1)]) ecr create-repository --repository-name $RepositoryName --region $AwsRegion | Out-Null
 }
 
 Write-Host "=== Step 2: Authenticate Docker to ECR ==="
-aws ecr get-login-password --region $AwsRegion | docker login --username AWS --password-stdin $EcrUri
+& $AwsCli[0] @($AwsCli[1..($AwsCli.Length-1)]) ecr get-login-password --region $AwsRegion | docker login --username AWS --password-stdin $EcrUri
 
 Write-Host "=== Step 3: Build and tag image ==="
 docker build -t devops-lab-image:$ImageTag ..
