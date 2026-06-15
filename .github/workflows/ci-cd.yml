@@ -1,0 +1,36 @@
+name: DevOps Lab CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    name: Build Docker Image
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Source Code Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Docker Image Build
+        run: |
+          docker build -t devops-lab-image:${{ github.sha }} .
+          docker tag devops-lab-image:${{ github.sha }} devops-lab-image:latest
+
+      - name: Display build success message
+        run: |
+          echo "========================================"
+          echo "  BUILD SUCCESSFUL"
+          echo "  Image: devops-lab-image:latest"
+          echo "  Commit: ${{ github.sha }}"
+          echo "========================================"

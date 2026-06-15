@@ -1,0 +1,26 @@
+# Azure DevOps YAML Pipeline (alternative to GitHub Actions)
+trigger:
+  branches:
+    include:
+      - main
+      - master
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+    displayName: Source Code Checkout
+
+  - script: |
+      docker build -t devops-lab-image:$(Build.BuildId) .
+      docker tag devops-lab-image:$(Build.BuildId) devops-lab-image:latest
+    displayName: Docker Image Build
+
+  - script: |
+      echo "========================================"
+      echo "  BUILD SUCCESSFUL"
+      echo "  Image: devops-lab-image:latest"
+      echo "  Build ID: $(Build.BuildId)"
+      echo "========================================"
+    displayName: Display build success message
