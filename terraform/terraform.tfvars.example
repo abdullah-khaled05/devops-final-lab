@@ -1,0 +1,4 @@
+aws_region          = "us-east-1"
+aws_profile         = "Malaha Khan"
+project_name        = "devops-final-lab"
+storage_bucket_name = "myunique-devops-lab-2026"
